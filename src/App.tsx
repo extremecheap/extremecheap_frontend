@@ -5,5 +5,5 @@ export default function App() {
         Extreme Cheap
       </h1>
     </main>
-  )
+  );
 }

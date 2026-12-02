@@ -1,0 +1,30 @@
+# Build & static outputs
+build
+dist
+public
+
+# TypeScript generated files
+*.tsbuildinfo
+next-env.d.ts
+
+# Dependencies & lockfiles
+node_modules
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Coverage & test reports
+coverage
+playwright-report
+test-results
+
+# Logs & cache
+*.log
+.cache
+.vite
+
+# Environment & ignore files
+.env*
+.gitignore
+.eslintignore
+.prettierignore
