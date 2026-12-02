@@ -30,10 +30,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-8 py-16 md:grid-cols-[2fr_1fr_1fr_1.4fr]">
         <div>
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-md bg-brand-gradient">
-              <Zap aria-hidden className="size-5" />
-            </span>
-            <span className="font-display text-title-lg">gadget website</span>
+           <img src="/logo-dark.png" alt="logo" width={150} />
           </Link>
           <p className="mt-4 max-w-xs text-body-sm text-white/70">
             Unbelievable Gadgets. Unbeatable Prices. Free international delivery in 2 to 5 business days.
@@ -69,7 +66,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-8 py-6 text-body-sm text-white/60">
-          <p>© {new Date().getFullYear()} gadget website. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Extreme Cheap. All rights reserved.</p>
           <p>International marketplace · Ships worldwide</p>
         </div>
       </div>
