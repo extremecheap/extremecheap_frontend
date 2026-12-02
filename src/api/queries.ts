@@ -4,8 +4,10 @@ import {
   getBrands,
   getCategories,
   getCategoryBrands,
+  getProducts,
 } from './catalog';
 import type { CategorySlug } from '@/lib/routes';
+import type { ProductQuery } from '@/types/api';
 
 const FIVE_MINUTES = 5 * 60_000;
 
@@ -36,5 +38,12 @@ export const catalogQueries = {
       queryKey: ['brands', slug],
       queryFn: ({ signal }) => getBrand(slug, signal),
       staleTime: FIVE_MINUTES,
+    }),
+
+  products: (query: ProductQuery) =>
+    queryOptions({
+      queryKey: ['products', query],
+      queryFn: ({ signal }) => getProducts(query, signal),
+      staleTime: 60_000,
     }),
 };
