@@ -1,1 +1,156 @@
 @import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme-aware colours (light values here, dark values below) */
+:root {
+  --bg: #f7f7f9;
+  --card: #ffffff;
+  --surface-2: #f1f1f5;
+  --surface-3: #eaeaef;
+  --fg: #0b0b10;
+  --muted: #484555;
+  --subtle: #797587;
+  --line: #d8d6e2;
+  --primary: #5e39e0; /* violet for links, active nav, focus */
+  --secondary: #006877; /* teal for text accents */
+  --deal: #b01f44; /* deep red for text like "Deals" */
+  --grad-from: #7c5cff;
+  --grad-to: #22d3ee;
+}
+
+.dark {
+  --bg: #0b0b10;
+  --card: #15151c;
+  --surface-2: #1c1c24;
+  --surface-3: #262630;
+  --fg: #f4f4f8;
+  --muted: #c9c4d8;
+  --subtle: #938ea1;
+  --line: #2e2e3a;
+  --primary: #cabeff;
+  --secondary: #5de6ff;
+  --deal: #ffb2ba;
+}
+
+/* Static tokens */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  /* Brand colours that stay the same in both modes */
+  --color-electric-violet: #7c5cff;
+  --color-violet-container: #7757fa;
+  --color-electric-cyan: #22d3ee;
+  --color-coral: #ff5c7a; /* discounts and price drops ONLY */
+  --color-band: #0e0e13; /* dark feature bands (free delivery, crypto) */
+
+  /* Radius scale from the design system: rounded-md = 14px, rounded-xl = 24px */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-card:
+    0 1px 2px rgb(11 11 16 / 0.04), 0 10px 28px -14px rgb(11 11 16 / 0.18);
+  --shadow-lift:
+    0 2px 4px rgb(11 11 16 / 0.05), 0 20px 40px -16px rgb(124 92 255 / 0.35);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* Type scale. Display sizes scale smoothly from the mobile size to the desktop size. */
+  --text-display-lg: clamp(2rem, 1rem + 4.5vw, 4rem);
+  --text-display-lg--line-height: 1.0625;
+  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-md: clamp(1.75rem, 0.9rem + 3.6vw, 2.75rem);
+  --text-display-md--line-height: 1.09;
+  --text-display-md--letter-spacing: -0.023em;
+  --text-display-md--font-weight: 700;
+
+  --text-headline-lg: clamp(1.5rem, 0.95rem + 2.4vw, 2.25rem);
+  --text-headline-lg--line-height: 1.17;
+  --text-headline-lg--letter-spacing: -0.021em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.25;
+  --text-headline-md--letter-spacing: -0.0125em;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.3;
+  --text-title-lg--letter-spacing: -0.01em;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.556;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.467;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.385;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.43;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1.333;
+  --text-label-md--letter-spacing: 0.017em;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1.27;
+  --text-label-sm--letter-spacing: 0.027em;
+  --text-label-sm--font-weight: 600;
+}
+
+/* Theme-aware utilities: bg-bg, bg-card, text-fg, text-muted, border-line, text-primary ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-deal: var(--deal);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(90deg, var(--grad-from), var(--grad-to));
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--line);
+  }
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
