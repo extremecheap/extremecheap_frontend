@@ -36,10 +36,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-6 px-4 sm:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-md bg-brand-gradient text-white">
-            <Zap aria-hidden className="size-5" />
-          </span>
-          <span className="font-display text-title-lg">gadget website</span>
+          <img src={theme === 'dark' ? '/logo-dark.png' : '/logo-light.png'} alt="logo" width={80} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
