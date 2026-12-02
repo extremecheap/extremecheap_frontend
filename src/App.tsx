@@ -1,4 +1,5 @@
   import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
+  import { MotionConfig } from 'motion/react'
   import { RootLayout } from '@/components/layout/RootLayout'
   import ComingSoonPage from '@/pages/ComingSoonPage'
   import { ApiError } from '@/api/client'
@@ -38,7 +39,9 @@
   export default function App() {
     return(
       <QueryClientProvider client={queryClient}> 
-        <RouterProvider router={router} />
+         <MotionConfig reducedMotion="user">
+            <RouterProvider router={router} />
+          </MotionConfig>
       </QueryClientProvider>
     )
   }
