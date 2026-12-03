@@ -29,6 +29,7 @@
         <Route path="checkout" element={<ComingSoonPage title="Checkout" />} />
         <Route path="track-order" element={<ComingSoonPage title="Track your order" />} />
 
+        <Route path="brands/:brandSlug" lazy={() => import('@/pages/BrandPage')} />
         <Route path=":category" lazy={() => import('@/pages/CategoryPage')} />
         <Route path=":category/:brandSlug" lazy={() => import('@/pages/BrandListingPage')} />
         <Route path="*" lazy={() => import('@/pages/NotFoundPage')} />

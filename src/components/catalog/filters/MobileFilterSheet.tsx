@@ -7,13 +7,14 @@ import { FilterPanel } from './FilterPanel'
 interface Props {
   open: boolean
   onClose: () => void
+    hideBrand?: boolean
   resultCount: number
   facets: Facet[]
   priceRange: { min: number; max: number } | null
   filters: ProductFilters
 }
 
-export function MobileFilterSheet({ open, onClose, resultCount, facets, priceRange, filters }: Props) {
+export function MobileFilterSheet({ open, onClose, resultCount, facets, priceRange, filters, hideBrand = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export function MobileFilterSheet({ open, onClose, resultCount, facets, priceRan
           </header>
 
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-            <FilterPanel facets={facets} priceRange={priceRange} filters={filters} />
+                        <FilterPanel facets={facets} priceRange={priceRange} filters={filters} hideBrand={hideBrand} />
           </div>
 
           <footer className="flex gap-3 border-t border-line p-4">

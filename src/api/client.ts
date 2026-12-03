@@ -77,3 +77,6 @@ export async function api<T>(
 
   return res.json() as Promise<T>;
 }
+
+export const isNotFound = (error: unknown) =>
+  error instanceof ApiError && error.status === 404;

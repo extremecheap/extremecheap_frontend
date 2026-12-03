@@ -10,9 +10,25 @@ import { ActiveFilters } from './filters/ActiveFilters'
 import { ProductToolbar } from './filters/ProductToolbar'
 import { MobileFilterSheet } from './filters/MobileFilterSheet'
 
-export function ProductExplorer({ category, label }: { category: CategorySlug; label: string }) {
-  const filters = useProductFilters({ category })
+interface Props {
+  category?: CategorySlug
+  /** On a brand page the brand is fixed, so the Brand filter is hidden. */
+  fixedBrand?: string
+  title: string
+  noun: string
+  description?: string
+}
+
+export function ProductExplorer({
+  category,
+  fixedBrand,
+  title,
+  noun,
+  description = 'Browse every device, then narrow it down with filters.',
+}: Props) {
+  const filters = useProductFilters({ category, fixedBrand })
   const [sheetOpen, setSheetOpen] = useState(false)
+  const hideBrand = Boolean(fixedBrand)
 
   const { data, isPending, isError, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData } =
     useInfiniteQuery(catalogQueries.productsInfinite(filters.query))
@@ -22,20 +38,13 @@ export function ProductExplorer({ category, label }: { category: CategorySlug; l
   const total = first?.total ?? 0
   const facets = first?.facets ?? []
   const priceRange = first?.price_range ?? null
-  const noun = label.toLowerCase()
 
   return (
     <section id="all-products" aria-labelledby="all-products-heading" className="mt-16 scroll-mt-28">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="all-products-heading" className="text-headline-lg">
-            All {noun}
-          </h2>
-          <p className="mt-2 text-body-lg text-muted">
-            Browse every device across all brands, then narrow it down with filters.
-          </p>
-        </div>
-      </div>
+      <h2 id="all-products-heading" className="text-headline-lg">
+        {title}
+      </h2>
+      <p className="mt-2 text-body-lg text-muted">{description}</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside
@@ -43,7 +52,7 @@ export function ProductExplorer({ category, label }: { category: CategorySlug; l
           className="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto"
         >
           {first ? (
-            <FilterSidebar facets={facets} priceRange={priceRange} filters={filters} />
+            <FilterSidebar facets={facets} priceRange={priceRange} filters={filters} hideBrand={hideBrand} />
           ) : (
             <FilterSkeleton />
           )}
@@ -57,7 +66,7 @@ export function ProductExplorer({ category, label }: { category: CategorySlug; l
             filters={filters}
             onOpenFilters={() => setSheetOpen(true)}
           />
-          <ActiveFilters filters={filters} facets={facets} />
+          <ActiveFilters filters={filters} facets={facets} hideBrand={hideBrand} />
 
           <div
             aria-busy={isPlaceholderData}
@@ -76,7 +85,9 @@ export function ProductExplorer({ category, label }: { category: CategorySlug; l
               />
             )}
 
-            {items.length > 0 && <ProductGrid products={items} cols="three" layout={filters.view === 'list' ? 'row' : 'grid'} />}
+            {items.length > 0 && (
+              <ProductGrid products={items} cols="three" layout={filters.view === 'list' ? 'row' : 'grid'} />
+            )}
           </div>
 
           {hasNextPage && (
@@ -101,6 +112,7 @@ export function ProductExplorer({ category, label }: { category: CategorySlug; l
         facets={facets}
         priceRange={priceRange}
         filters={filters}
+        hideBrand={hideBrand}
       />
     </section>
   )

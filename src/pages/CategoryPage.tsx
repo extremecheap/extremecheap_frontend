@@ -67,7 +67,12 @@ function CategoryView({ category }: { category: CategorySlug }) {
       </section>
 
       <PopularProducts category={category} label={label} />
-            <ProductExplorer category={category} label={label} />
+                  <ProductExplorer
+        category={category}
+        title={`All ${label.toLowerCase()}`}
+        noun={label.toLowerCase()}
+        description="Browse every device across all brands, then narrow it down with filters."
+      />
     </div>
   )
 }
