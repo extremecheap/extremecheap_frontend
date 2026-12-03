@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { EmptyState, ErrorState } from '@/components/ui/states'
 import { BrandGrid, BrandGridSkeleton } from '@/components/catalog/BrandGrid'
 import { CATEGORY_LABELS, isCategorySlug, type CategorySlug } from '@/lib/routes'
+import { ProductGrid, ProductGridSkeleton } from '@/components/catalog/ProductGrid'
 import { Component as NotFoundPage } from './NotFoundPage'
 
 export function Component() {
@@ -55,6 +56,31 @@ function CategoryView({ category }: { category: CategorySlug }) {
 
         {brands.data && brands.data.length > 0 && <BrandGrid brands={brands.data} category={category} />}
       </section>
+
+      <PopularProducts category={category} label={label} />
     </div>
+  )
+}
+
+function PopularProducts({ category, label }: { category: CategorySlug; label: string }) {
+  const { data, isPending, isError, error, refetch } = useQuery(
+    catalogQueries.products({ category, sort: 'relevance', page_size: 4 }),
+  )
+
+  return (
+    <section aria-labelledby="popular-heading" className="mt-16">
+      <h2 id="popular-heading" className="text-headline-lg">
+        Popular {label.toLowerCase()}
+      </h2>
+      <p className="mt-2 text-body-lg text-muted">
+        Top-selling devices with free delivery in 2 to 5 business days.
+      </p>
+
+      <div className="mt-6">
+        {isPending && <ProductGridSkeleton count={4} />}
+        {isError && <ErrorState message={error.message} onRetry={() => refetch()} />}
+        {data && data.items.length > 0 && <ProductGrid products={data.items} />}
+      </div>
+    </section>
   )
 }

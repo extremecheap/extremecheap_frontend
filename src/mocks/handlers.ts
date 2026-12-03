@@ -6,7 +6,8 @@ import {
   brandsForCategory,
   categories,
 } from './data/catalog';
-import { apiError, gate, maybeEmpty } from './mode';
+import { parseProductQuery, queryProducts } from './data/productQuery';
+import { apiError, gate, getMockMode, maybeEmpty } from './mode';
 
 // The leading * matches any origin, so this still works if VITE_API_URL is set.
 export const handlers = [
@@ -45,5 +46,29 @@ export const handlers = [
     const brand = brandDetail(String(params.slug));
     if (!brand) return apiError(404, 'NOT_FOUND', 'Brand not found.');
     return HttpResponse.json(brand);
+  }),
+
+  http.get('*/api/v1/products', async ({ request }) => {
+    const failed = await gate();
+    if (failed) return failed;
+
+    const sp = new URL(request.url).searchParams;
+    const category = sp.get('category');
+    if (category && !isCategorySlug(category)) {
+      return apiError(400, 'INVALID_CATEGORY', 'Unknown category.');
+    }
+
+    const result = queryProducts(parseProductQuery(sp));
+    if (getMockMode() === 'empty') {
+      return HttpResponse.json({
+        ...result,
+        items: [],
+        total: 0,
+        total_pages: 0,
+        facets: [],
+        price_range: null,
+      });
+    }
+    return HttpResponse.json(result);
   }),
 ];
