@@ -1,4 +1,5 @@
 import { isCategorySlug, type CategorySlug } from '@/lib/routes';
+import { COLOUR_HEX, deviceImage } from './placeholders';
 import type {
   Facet,
   FacetOption,
@@ -7,7 +8,6 @@ import type {
   ProductQuery,
   ProductSort,
 } from '@/types/api';
-import { deviceImage } from './placeholders';
 import { PRODUCTS, type MockProduct } from './products';
 
 /** Which filters each category offers (the backend will store this in a category_attributes table). */
@@ -180,7 +180,12 @@ function buildFacets(q: ProductQuery): Facet[] {
         label: def.label,
         options: [...counts]
           .sort(([a], [b]) => compareValues(a, b))
-          .map(([value, count]) => ({ value, label: value, count })),
+          .map(([value, count]) => ({
+            value,
+            label: value,
+            count,
+            ...(def.key === 'colour' ? { swatch: COLOUR_HEX[value] } : {}),
+          })),
       });
     }
   }

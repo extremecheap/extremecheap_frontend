@@ -28,11 +28,13 @@ export function EmptyState({
   message,
   actionLabel,
   actionTo,
+  onAction,
 }: {
   title: string
   message: string
   actionLabel?: string
   actionTo?: string
+  onAction?: () => void
 }) {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-xl border border-line bg-card p-8 text-center">
@@ -43,6 +45,11 @@ export function EmptyState({
         <Link to={actionTo} className={primaryButton}>
           {actionLabel}
         </Link>
+      )}
+      {actionLabel && onAction && (
+        <button type="button" onClick={onAction} className={primaryButton}>
+          {actionLabel}
+        </button>
       )}
     </div>
   )

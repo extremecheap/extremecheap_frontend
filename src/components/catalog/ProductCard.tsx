@@ -4,20 +4,30 @@ import type { ProductCard as ProductCardData } from '@/types/api'
 import { formatMoney } from '@/lib/format'
 import { Skeleton } from '@/components/ui/Skeleton'
 
-export function ProductCard({ product }: { product: ProductCardData }) {
+export type CardLayout = 'grid' | 'row'
+
+export function ProductCard({ product, layout = 'grid' }: { product: ProductCardData; layout?: CardLayout }) {
   const { slug, name, brand, image, hover_image, price, compare_at_price, discount, rating, in_stock, low_stock } =
     product
+  const row = layout === 'row'
 
   return (
     <article
       className={[
         'group relative flex h-full flex-col rounded-xl border border-line bg-card p-3 shadow-card sm:p-4',
+        row ? 'sm:flex-row sm:gap-5' : '',
         'transition duration-160 ease-standard',
         'hover:-translate-y-0.5 hover:border-primary hover:shadow-lift',
         'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary',
       ].join(' ')}
     >
-      <div className={`relative aspect-square overflow-hidden rounded-lg bg-surface-2 ${in_stock ? '' : 'grayscale'}`}>
+      <div
+        className={[
+          'relative aspect-square overflow-hidden rounded-lg bg-surface-2',
+          row ? 'sm:w-56 sm:shrink-0' : '',
+          in_stock ? '' : 'grayscale',
+        ].join(' ')}
+      >
         <img
           src={image.url}
           alt={image.alt}
@@ -47,10 +57,10 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         )}
       </div>
 
-      <div className="mt-4 flex flex-1 flex-col">
+      <div className={`flex flex-1 flex-col ${row ? 'mt-4 sm:mt-0' : 'mt-4'}`}>
         <p className="text-label-md uppercase text-subtle">{brand.name}</p>
 
-        <h3 className="mt-1 line-clamp-2 min-h-12 text-title-md">
+        <h3 className={`mt-1 line-clamp-2 text-title-md ${row ? '' : 'min-h-12'}`}>
           {/* Stretched link: the whole card is clickable, but it is still one real link for keyboards and screen readers */}
           <Link to={`/product/${slug}`} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
             {name}

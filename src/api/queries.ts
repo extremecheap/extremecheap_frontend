@@ -1,4 +1,8 @@
-import { queryOptions } from '@tanstack/react-query';
+import {
+  infiniteQueryOptions,
+  keepPreviousData,
+  queryOptions,
+} from '@tanstack/react-query';
 import {
   getBrand,
   getBrands,
@@ -44,6 +48,18 @@ export const catalogQueries = {
     queryOptions({
       queryKey: ['products', query],
       queryFn: ({ signal }) => getProducts(query, signal),
+      staleTime: 60_000,
+    }),
+
+  productsInfinite: (query: Omit<ProductQuery, 'page'>) =>
+    infiniteQueryOptions({
+      queryKey: ['products', 'list', query],
+      queryFn: ({ pageParam, signal }) =>
+        getProducts({ ...query, page: pageParam }, signal),
+      initialPageParam: 1,
+      getNextPageParam: (last) =>
+        last.page < last.total_pages ? last.page + 1 : undefined,
+      placeholderData: keepPreviousData,
       staleTime: 60_000,
     }),
 };
