@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router'
+import { ArrowDown } from 'lucide-react'
+import { ProductExplorer } from '@/components/catalog/ProductExplorer'
 import { catalogQueries } from '@/api/queries'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { EmptyState, ErrorState } from '@/components/ui/states'
@@ -28,7 +30,14 @@ function CategoryView({ category }: { category: CategorySlug }) {
       <header className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
           <h1 className="text-display-md">{label}</h1>
-          <p className="mt-2 text-body-lg text-muted">Choose your brand</p>
+                    <p className="mt-2 text-body-lg text-muted">Choose your brand</p>
+          <a
+            href="#all-products"
+            className="mt-3 inline-flex items-center gap-1.5 text-label-lg text-primary hover:underline"
+          >
+            Jump to all {label.toLowerCase()}
+            <ArrowDown aria-hidden className="size-4" />
+          </a>
         </div>
         {info && (
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-label-lg tabular-nums">
@@ -58,6 +67,7 @@ function CategoryView({ category }: { category: CategorySlug }) {
       </section>
 
       <PopularProducts category={category} label={label} />
+            <ProductExplorer category={category} label={label} />
     </div>
   )
 }

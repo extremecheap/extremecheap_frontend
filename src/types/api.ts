@@ -106,3 +106,10 @@ export interface ProductListResponse {
   facets: Facet[];
   price_range: { min: number; max: number } | null;
 }
+
+export interface FacetOption {
+  value: string;
+  label: string;
+  count: number;
+  swatch?: string;
+}
