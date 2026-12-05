@@ -6,6 +6,7 @@ import {
 import type { Brand, BrandDetail, Category } from '@/types/api';
 import { BRAND_ORDER } from './brands';
 import { PRODUCTS } from './products';
+import { deviceImage } from './placeholders';
 
 function countIn(category: CategorySlug, brandSlug?: string) {
   return PRODUCTS.filter(
@@ -16,7 +17,7 @@ function countIn(category: CategorySlug, brandSlug?: string) {
 export const categories: Category[] = CATEGORY_SLUGS.map((slug) => ({
   slug,
   name: CATEGORY_LABELS[slug],
-  image: null,
+  image: deviceImage(slug, 'Violet', 'angle'),
   brand_count: BRAND_ORDER[slug].length,
   product_count: countIn(slug),
 }));

@@ -3,6 +3,7 @@ import type {
   Brand,
   BrandDetail,
   Category,
+  HomeResponse,
   ProductCard,
   ProductDetail,
   ProductListResponse,
@@ -10,6 +11,9 @@ import type {
   ReviewListResponse,
 } from '@/types/api';
 import type { CategorySlug } from '@/lib/routes';
+
+export const getHome = (signal?: AbortSignal) =>
+  api<HomeResponse>('/home', { signal });
 
 export const getCategories = (signal?: AbortSignal) =>
   api<Category[]>('/categories', { signal });

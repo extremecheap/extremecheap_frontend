@@ -8,6 +8,7 @@ import {
   getBrands,
   getCategories,
   getCategoryBrands,
+  getHome,
   getProduct,
   getProducts,
   getRelatedProducts,
@@ -19,6 +20,12 @@ import type { ProductQuery } from '@/types/api';
 const FIVE_MINUTES = 5 * 60_000;
 
 export const catalogQueries = {
+  home: () =>
+    queryOptions({
+      queryKey: ['home'],
+      queryFn: ({ signal }) => getHome(signal),
+      staleTime: 60_000,
+    }),
   categories: () =>
     queryOptions({
       queryKey: ['categories'],

@@ -208,3 +208,28 @@ export interface ReviewListResponse {
   total: number;
   has_more: boolean;
 }
+
+export interface HotTheme {
+  gradient: string[]; // 2 or 3 hex colours, for example ['#2a0a4f', '#ff8a3d']
+  accent: string; // hex, used for the button and glow
+  text_color: string; // hex
+  button_text: string; // hex
+}
+
+export interface HotSlide {
+  id: string;
+  title: string;
+  tagline: string;
+  badge: string;
+  image: ImageRef;
+  product: ProductCard | null; // null for launch or editorial slides
+  highlights: string[];
+  cta: { label: string; to: string };
+  theme: HotTheme;
+}
+
+export interface HomeResponse {
+  hot_now: HotSlide[];
+  featured: ProductCard[]; // curated mix across categories, for the "All" tab
+  trending_searches: string[];
+}

@@ -13,9 +13,25 @@ import {
 } from './data/catalog';
 import { parseProductQuery, queryProducts } from './data/productQuery';
 import { apiError, gate, getMockMode, maybeEmpty } from './mode';
+import { homeResponse } from './data/home';
 
 // The leading * matches any origin, so this still works if VITE_API_URL is set.
 export const handlers = [
+  http.get('*/api/v1/home', async () => {
+    const failed = await gate();
+    if (failed) return failed;
+    const home = homeResponse();
+    if (getMockMode() === 'empty') {
+      return HttpResponse.json({
+        ...home,
+        hot_now: [],
+        featured: [],
+        trending_searches: [],
+      });
+    }
+    return HttpResponse.json(home);
+  }),
+
   http.get('*/api/v1/categories', async () => {
     const failed = await gate();
     if (failed) return failed;
