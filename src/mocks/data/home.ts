@@ -1,15 +1,19 @@
 import { CATEGORY_SLUGS, type CategorySlug } from '@/lib/routes';
 import type {
   Banner,
+  BentoTile,
   CryptoInfo,
   DeliveryInfo,
   HomeResponse,
+  HomeReview,
   HotSlide,
   HotTheme,
+  ProductQuery,
+  WhyCheap,
 } from '@/types/api';
 
 import { deviceImage } from './placeholders';
-import { toCard } from './productQuery';
+import { queryProducts, toCard } from './productQuery';
 import { PRODUCTS, type MockProduct } from './products';
 
 interface SlideSeed {
@@ -196,7 +200,7 @@ function promoBanners(): Banner[] {
       eyebrow: 'Why shop here',
       title: 'Same premium gadgets. Lower prices.',
       body: 'See the difference for yourself.',
-      cta: { label: 'Shop deals', to: '/deals' },
+      cta: { label: 'Shop phones', to: '/phones' },
       theme: {
         gradient: ['#1b0f3a', '#5a35d6'],
         accent: '#22d3ee',
@@ -366,6 +370,231 @@ const CRYPTO: CryptoInfo = {
   accepted_assets: ['BTC', 'ETH', 'USDT', 'USDC'],
 };
 
+// ---------- Bento tiles (counts are computed, so each tile matches the page it links to) ----------
+
+interface BentoSeed {
+  id: string;
+  title: string;
+  noun: string;
+  to: string;
+  size: BentoTile['size'];
+  query: ProductQuery; // must describe the same filter as the link in `to`
+  art: { category: CategorySlug; colour: string };
+  theme: HotTheme;
+}
+
+const BENTO_SEEDS: BentoSeed[] = [
+  {
+    id: 'phones-under-200',
+    title: 'Phones under $200',
+    noun: 'phones',
+    to: '/phones?max=200#all-products',
+    size: 'lg',
+    query: { category: 'phones', price_max: 20_000 },
+    art: { category: 'phones', colour: 'Violet' },
+    theme: {
+      gradient: ['#1b0f3a', '#5a35d6'],
+      accent: '#22d3ee',
+      text_color: '#ffffff',
+      button_text: '#0b0b10',
+    },
+  },
+  {
+    id: 'top-rated-laptops',
+    title: 'Top-rated laptops',
+    noun: 'laptops',
+    to: '/laptops?sort=rating&rating=4.5#all-products',
+    size: 'wide',
+    query: { category: 'laptops', rating_min: 4.5 },
+    art: { category: 'laptops', colour: 'Silver' },
+    theme: {
+      gradient: ['#0b1f4d', '#1d4ed8'],
+      accent: '#93c5fd',
+      text_color: '#ffffff',
+      button_text: '#0b1f4d',
+    },
+  },
+  {
+    id: 'gamer-picks',
+    title: 'Gamer picks',
+    noun: 'consoles',
+    to: '/consoles',
+    size: 'sm',
+    query: { category: 'consoles' },
+    art: { category: 'consoles', colour: 'Black' },
+    theme: {
+      gradient: ['#3b0a2a', '#b3126b'],
+      accent: '#ffcf5c',
+      text_color: '#ffffff',
+      button_text: '#3b0a2a',
+    },
+  },
+  {
+    id: 'student-laptops',
+    title: 'Student laptops',
+    noun: 'laptops',
+    to: '/laptops?max=700#all-products',
+    size: 'sm',
+    query: { category: 'laptops', price_max: 70_000 },
+    art: { category: 'laptops', colour: 'Gray' },
+    theme: {
+      gradient: ['#052e2b', '#0f766e'],
+      accent: '#5eead4',
+      text_color: '#ffffff',
+      button_text: '#052e2b',
+    },
+  },
+  {
+    id: 'phones-for-less',
+    title: 'Phones for less',
+    noun: 'phones',
+    to: '/phones?sale=1#all-products',
+    size: 'wide',
+    query: { category: 'phones', on_sale: true },
+    art: { category: 'phones', colour: 'Blue' },
+    theme: {
+      gradient: ['#18181b', '#52525b'],
+      accent: '#f5f5f7',
+      text_color: '#ffffff',
+      button_text: '#18181b',
+    },
+  },
+  {
+    id: 'consoles-for-less',
+    title: 'Consoles for less',
+    noun: 'consoles',
+    to: '/consoles?sale=1#all-products',
+    size: 'wide',
+    query: { category: 'consoles', on_sale: true },
+    art: { category: 'consoles', colour: 'White' },
+    theme: {
+      gradient: ['#0a3d4a', '#0e8fa6'],
+      accent: '#ffffff',
+      text_color: '#ffffff',
+      button_text: '#0a3d4a',
+    },
+  },
+];
+
+function bentoTiles(): BentoTile[] {
+  return BENTO_SEEDS.map((seed) => ({
+    id: seed.id,
+    title: seed.title,
+    subtitle: `${queryProducts({ ...seed.query, page_size: 1 }).total} ${seed.noun}`,
+    to: seed.to,
+    size: seed.size,
+    theme: seed.theme,
+    image: {
+      url: deviceImage(seed.art.category, seed.art.colour, 'angle'),
+      alt: '',
+      blurhash: null,
+    },
+  }));
+}
+
+// ---------- Why our prices are low (PLACEHOLDER copy: the business must be able to prove every claim) ----------
+
+const WHY_CHEAP: WhyCheap = {
+  headline: 'Why are our prices so low?',
+  subtext: 'We buy in bulk directly from our Chinese supplier. No middlemen.',
+  typical: {
+    label: 'In a typical supply chain',
+    steps: ['Manufacturer', 'Distributor', 'Wholesaler', 'Retailer', 'You'],
+  },
+  ours: {
+    label: 'At Extreme Cheap',
+    steps: ['Our supplier', 'Extreme Cheap', 'You'],
+  },
+  benefits: [
+    {
+      title: 'Bulk buying power',
+      text: 'We buy large quantities at a time, which lowers the cost of every device.',
+    },
+    {
+      title: 'Direct from the source',
+      text: 'We work directly with our supplier, so fewer companies take a cut along the way.',
+    },
+    {
+      title: 'Savings passed on to you',
+      text: 'What we save on buying, we pass on to you in lower prices.',
+    },
+  ],
+};
+
+// ---------- Customer reviews ----------
+// PLACEHOLDER: these testimonials are invented for development. Before launch, use only real reviews
+// from real, verified customers. Never publish made-up reviews.
+
+const REVIEWS: HomeReview[] = [
+  {
+    id: 'r1',
+    author: 'Kenji T.',
+    location: 'Tokyo, Japan',
+    rating: 5,
+    title: 'Exactly as described',
+    body: 'Arrived in three days, well packed. Paying with USDT was quick and simple.',
+    product_name: 'Galaxy S25 Ultra',
+    verified: true,
+  },
+  {
+    id: 'r2',
+    author: 'Amaka O.',
+    location: 'Abuja, Nigeria',
+    rating: 5,
+    title: 'Smooth from start to finish',
+    body: 'The crypto payment confirmed within minutes and it arrived on day four.',
+    product_name: 'PlayStation 5 Slim',
+    verified: true,
+  },
+  {
+    id: 'r3',
+    author: 'Sofia L.',
+    location: 'Stockholm, Sweden',
+    rating: 5,
+    title: 'Great price',
+    body: 'Noticeably cheaper than the shops near me, and delivery really was free.',
+    product_name: 'MacBook Air 13 M3',
+    verified: true,
+  },
+  {
+    id: 'r4',
+    author: 'Daniel R.',
+    location: 'Berlin, Germany',
+    rating: 4,
+    title: 'Very happy',
+    body: 'Works perfectly and the packaging was solid. Would order again.',
+    product_name: 'Pixel 9 Pro XL',
+    verified: true,
+  },
+  {
+    id: 'r5',
+    author: 'Tunde K.',
+    location: 'Lagos, Nigeria',
+    rating: 5,
+    title: 'Solid purchase',
+    body: 'Better price than I could find anywhere else. The box was sealed when it arrived.',
+    product_name: 'Xbox Series X',
+    verified: false,
+  },
+  {
+    id: 'r6',
+    author: 'Priya S.',
+    location: 'Mumbai, India',
+    rating: 4,
+    title: 'Easy checkout',
+    body: 'Checkout was easy and the order tracking page kept me updated at every step.',
+    product_name: 'Legion 5i',
+    verified: true,
+  },
+];
+
+/** Deals end at the next midnight UTC. The real backend sends the actual campaign end time. */
+// function dealsEndAt() {
+//   const d = new Date()
+//   d.setUTCHours(24, 0, 0, 0)
+//   return d.toISOString()
+// }
+
 export function homeResponse(): HomeResponse {
   return {
     hot_now: SEEDS.flatMap((seed) => {
@@ -384,5 +613,8 @@ export function homeResponse(): HomeResponse {
     brand_banners: brandBanners(),
     delivery: DELIVERY,
     crypto_info: CRYPTO,
+    bento: bentoTiles(),
+    why_cheap: WHY_CHEAP,
+    reviews: REVIEWS,
   };
 }

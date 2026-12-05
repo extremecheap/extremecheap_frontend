@@ -11,6 +11,10 @@ import { Hero } from '@/components/home/Hero'
 import { HotNow, HotNowSkeleton } from '@/components/home/HotNow'
 import { BannersSkeleton, PromoBanners } from '@/components/home/PromoBanners'
 import { ShopByBrand } from '@/components/home/ShopByBrand'
+import { BentoGrid } from '@/components/home/BentoGrid'
+import { HomeReviews } from '@/components/home/HomeReviews'
+import { NewsletterBanner } from '@/components/home/NewsletterBanner'
+import { WhyCheapSection } from '@/components/home/WhyCheapSection'
 import { ErrorState } from '@/components/ui/states'
 
 export function Component() {
@@ -39,8 +43,14 @@ export function Component() {
       {isPending && <BannersSkeleton count={4} className="sm:grid-cols-2 xl:grid-cols-4" />}
       {data && <BrandBanners banners={data.brand_banners} />}
 
-      {data && <FreeDeliveryBand info={data.delivery} />}
+            {data && <FreeDeliveryBand info={data.delivery} />}
       {data && <CryptoSection info={data.crypto_info} />}
+
+      {data && <BentoGrid tiles={data.bento} />}
+      {data && <WhyCheapSection info={data.why_cheap} />}
+      {data && <HomeReviews reviews={data.reviews} />}
+
+      <NewsletterBanner />
     </div>
   )
 }

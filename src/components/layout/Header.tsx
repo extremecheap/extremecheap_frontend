@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type SyntheticEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { Heart, Moon, Package, Search, ShoppingBag, Sun, Zap } from 'lucide-react'
 import { IconButton } from '@/components/ui/IconButton'
@@ -9,7 +9,7 @@ const NAV = [
   { to: '/phones', label: 'Phones' },
   { to: '/laptops', label: 'Laptops' },
   { to: '/consoles', label: 'Gaming Consoles' },
-  { to: '/deals', label: 'Deals', accent: true },
+  // { to: '/deals', label: 'Deals', accent: true },
 ]
 
 function navClass(accent?: boolean) {
@@ -26,7 +26,7 @@ export function Header() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
 
-  function onSearch(e: FormEvent) {
+  function onSearch(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault()
     const q = query.trim()
     if (q) navigate(`/search?q=${encodeURIComponent(q)}`)
@@ -41,7 +41,7 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} className={navClass(n.accent)}>
+            <NavLink key={n.to} to={n.to} className={navClass()}>
               {n.label}
             </NavLink>
           ))}
@@ -84,7 +84,7 @@ export function Header() {
       {/* Mobile and tablet: scrollable nav row (a full menu drawer comes later) */}
       <nav aria-label="Main mobile" className="flex gap-6 overflow-x-auto border-t border-line px-4 sm:px-8 lg:hidden">
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} className={navClass(n.accent)}>
+          <NavLink key={n.to} to={n.to} className={navClass()}>
             {n.label}
           </NavLink>
         ))}

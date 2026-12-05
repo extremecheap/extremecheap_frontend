@@ -29,9 +29,31 @@ export const handlers = [
         trending_searches: [],
         promo_banners: [],
         brand_banners: [],
+        bento: [],
+        reviews: [],
       });
     }
     return HttpResponse.json(home);
+  }),
+
+  http.post('*/api/v1/newsletter', async ({ request }) => {
+    const failed = await gate();
+    if (failed) return failed;
+
+    let email = '';
+    try {
+      const body = (await request.json()) as { email?: unknown };
+      email = typeof body.email === 'string' ? body.email.trim() : '';
+    } catch {
+      /* invalid JSON */
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return apiError(400, 'VALIDATION_ERROR', 'Enter a valid email address.');
+    }
+    return HttpResponse.json(
+      { status: 'pending_confirmation' },
+      { status: 202 }
+    );
   }),
 
   http.get('*/api/v1/categories', async () => {

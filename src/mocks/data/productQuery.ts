@@ -211,7 +211,6 @@ function priceRange(q: ProductQuery) {
 // ---------- Output shape ----------
 
 export function toCard(p: MockProduct): ProductCard {
-  const seq = Number(p.id.slice(5));
   const first = p.attrs.colour[0];
   const second = p.attrs.colour[1] ?? first;
   const percent = p.compareAt
@@ -239,15 +238,7 @@ export function toCard(p: MockProduct): ProductCard {
       ? { amount: p.compareAt, currency: 'USD' }
       : null,
     discount:
-      percent > 0
-        ? {
-            percent,
-            label: percent >= 20 ? 'Flash deal' : 'Price drop',
-            ends_at: new Date(
-              Date.now() + (36 + (seq % 5) * 20) * 3_600_000
-            ).toISOString(),
-          }
-        : null,
+      percent > 0 ? { percent, label: 'Lower price', ends_at: null } : null,
     rating: { average: p.rating, count: p.reviews },
     badges: [
       ...(p.hot ? ['hot'] : []),
