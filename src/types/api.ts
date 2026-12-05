@@ -238,6 +238,9 @@ export interface HomeResponse {
   brand_banners: Banner[];
   delivery: DeliveryInfo;
   crypto_info: CryptoInfo;
+  bento: BentoTile[];
+  why_cheap: WhyCheap;
+  reviews: HomeReview[];
 }
 
 export interface Subcategory {
@@ -270,4 +273,33 @@ export interface CryptoInfo {
   points: { title: string; text: string }[];
   steps: { title: string; text: string }[];
   accepted_assets: string[];
+}
+
+export interface BentoTile {
+  id: string;
+  title: string;
+  subtitle: string;
+  to: string;
+  size: 'lg' | 'wide' | 'sm';
+  theme: HotTheme;
+  image: ImageRef;
+}
+
+export interface WhyCheap {
+  headline: string;
+  subtext: string;
+  typical: { label: string; steps: string[] };
+  ours: { label: string; steps: string[] };
+  benefits: { title: string; text: string }[];
+}
+
+export interface HomeReview {
+  id: string;
+  author: string;
+  location: string;
+  rating: number;
+  title: string;
+  body: string;
+  product_name: string;
+  verified: boolean;
 }

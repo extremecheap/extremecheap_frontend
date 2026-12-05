@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { Zap } from 'lucide-react'
 
 const COLUMNS = [
   {
@@ -8,7 +7,6 @@ const COLUMNS = [
       { to: '/phones', label: 'Phones' },
       { to: '/laptops', label: 'Laptops' },
       { to: '/consoles', label: 'Gaming Consoles' },
-      { to: '/deals', label: 'Flash Deals' },
     ],
   },
   {

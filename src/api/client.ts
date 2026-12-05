@@ -36,18 +36,25 @@ function buildUrl(path: string, query?: Query) {
 
 interface RequestOptions {
   query?: Query;
+  body?: unknown;
   signal?: AbortSignal;
 }
 
-/** GET helper. POST/PATCH/DELETE helpers arrive with the cart. */
-export async function api<T>(
+async function request<T>(
+  method: 'GET' | 'POST',
   path: string,
-  { query, signal }: RequestOptions = {}
+  { query, body, signal }: RequestOptions = {}
 ): Promise<T> {
+  const hasBody = body !== undefined;
   let res: Response;
   try {
     res = await fetch(buildUrl(path, query), {
-      headers: { Accept: 'application/json' },
+      method,
+      headers: {
+        Accept: 'application/json',
+        ...(hasBody ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: hasBody ? JSON.stringify(body) : undefined,
       credentials: 'include', // for the cookie-based session later
       signal,
     });
@@ -61,22 +68,34 @@ export async function api<T>(
   }
 
   if (!res.ok) {
-    let body: Partial<ApiErrorBody> | null = null;
+    let errorBody: Partial<ApiErrorBody> | null = null;
     try {
-      body = await res.json();
+      errorBody = await res.json();
     } catch {
       /* response had no JSON body */
     }
     throw new ApiError(
       res.status,
-      body?.error?.code ?? 'UNKNOWN_ERROR',
-      body?.error?.message ?? res.statusText,
-      body?.error?.details
+      errorBody?.error?.code ?? 'UNKNOWN_ERROR',
+      errorBody?.error?.message ?? res.statusText,
+      errorBody?.error?.details
     );
   }
 
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
+
+export const api = <T>(
+  path: string,
+  options: Omit<RequestOptions, 'body'> = {}
+) => request<T>('GET', path, options);
+
+export const post = <T>(
+  path: string,
+  body?: unknown,
+  options: Omit<RequestOptions, 'body' | 'query'> = {}
+) => request<T>('POST', path, { ...options, body });
 
 export const isNotFound = (error: unknown) =>
   error instanceof ApiError && error.status === 404;

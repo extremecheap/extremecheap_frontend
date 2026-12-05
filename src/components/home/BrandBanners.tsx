@@ -20,7 +20,7 @@ export function BrandBanners({ banners }: { banners: Banner[] }) {
         ))}
       </ul>
       <p className="mt-3 text-body-sm text-subtle">
-        Brand names belong to their owners. gadget website is an independent retailer and is not affiliated with these
+        Brand names belong to their owners. Extreme Cheap is an independent retailer and is not affiliated with these
         brands.
       </p>
     </section>
