@@ -12,6 +12,7 @@ export interface Category {
   image: string | null;
   brand_count: number;
   product_count: number;
+  subcategories: Subcategory[];
 }
 
 export interface Brand {
@@ -95,6 +96,7 @@ export interface ProductQuery {
   sort?: ProductSort;
   page?: number;
   page_size?: number;
+  subcategory?: string;
 }
 
 export interface ProductListResponse {
@@ -230,6 +232,42 @@ export interface HotSlide {
 
 export interface HomeResponse {
   hot_now: HotSlide[];
-  featured: ProductCard[]; // curated mix across categories, for the "All" tab
+  featured: ProductCard[];
   trending_searches: string[];
+  promo_banners: Banner[];
+  brand_banners: Banner[];
+  delivery: DeliveryInfo;
+  crypto_info: CryptoInfo;
+}
+
+export interface Subcategory {
+  slug: string;
+  label: string;
+  product_count: number;
+}
+
+export interface Banner {
+  id: string;
+  eyebrow: string | null;
+  title: string;
+  body: string;
+  cta: { label: string; to: string };
+  theme: HotTheme;
+  image: ImageRef | null;
+  icon: 'truck' | null;
+  product: ProductCard | null; // set on price comparison banners
+  from_price: Money | null; // set on brand banners ("From $329")
+}
+
+export interface DeliveryInfo {
+  headline: string;
+  subtext: string;
+}
+
+export interface CryptoInfo {
+  headline: string;
+  subtext: string;
+  points: { title: string; text: string }[];
+  steps: { title: string; text: string }[];
+  accepted_assets: string[];
 }

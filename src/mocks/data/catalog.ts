@@ -6,6 +6,7 @@ import {
 import type { Brand, BrandDetail, Category } from '@/types/api';
 import { BRAND_ORDER } from './brands';
 import { PRODUCTS } from './products';
+import { SUBCATEGORIES } from './subcategories';
 import { deviceImage } from './placeholders';
 
 function countIn(category: CategorySlug, brandSlug?: string) {
@@ -20,6 +21,14 @@ export const categories: Category[] = CATEGORY_SLUGS.map((slug) => ({
   image: deviceImage(slug, 'Violet', 'angle'),
   brand_count: BRAND_ORDER[slug].length,
   product_count: countIn(slug),
+  subcategories: SUBCATEGORIES[slug]
+    .map((s) => ({
+      slug: s.slug,
+      label: s.label,
+      product_count: PRODUCTS.filter((p) => p.category === slug && s.test(p))
+        .length,
+    }))
+    .filter((s) => s.product_count > 0), // empty subcategories are hidden
 }));
 
 export function brandsForCategory(slug: CategorySlug): Brand[] {

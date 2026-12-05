@@ -27,6 +27,8 @@ export const handlers = [
         hot_now: [],
         featured: [],
         trending_searches: [],
+        promo_banners: [],
+        brand_banners: [],
       });
     }
     return HttpResponse.json(home);

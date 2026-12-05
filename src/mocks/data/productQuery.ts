@@ -9,6 +9,7 @@ import type {
   ProductSort,
 } from '@/types/api';
 import { PRODUCTS, type MockProduct } from './products';
+import { SUBCATEGORIES } from './subcategories';
 
 /** Which filters each category offers (the backend will store this in a category_attributes table). */
 const ATTRIBUTE_DEFS: Record<CategorySlug, { key: string; label: string }[]> = {
@@ -61,6 +62,7 @@ export function parseProductQuery(sp: URLSearchParams): ProductQuery {
     category: category && isCategorySlug(category) ? category : undefined,
     brand: sp.get('brand')?.split(',').filter(Boolean),
     q: sp.get('q') ?? undefined,
+    subcategory: sp.get('subcategory') ?? undefined,
     price_min: toInt(sp.get('price_min')),
     price_max: toInt(sp.get('price_max')),
     on_sale: sp.get('on_sale') === 'true',
@@ -86,6 +88,11 @@ interface Skip {
 /** `skip` leaves one filter out. Facet counts need this: brand counts ignore the brand filter itself. */
 function matches(p: MockProduct, q: ProductQuery, skip: Skip = {}): boolean {
   if (q.category && p.category !== q.category) return false;
+
+  if (q.category && q.subcategory) {
+    const def = SUBCATEGORIES[q.category].find((s) => s.slug === q.subcategory);
+    if (!def || !def.test(p)) return false;
+  }
 
   const tokens = (q.q ?? '').toLowerCase().split(/\s+/).filter(Boolean);
   if (tokens.length) {

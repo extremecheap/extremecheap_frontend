@@ -2,24 +2,13 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, Flame, Pause, Play } from 'lucide-react'
-import type { HotSlide, HotTheme } from '@/types/api'
 import { formatMoney } from '@/lib/format'
 import { Skeleton } from '@/components/ui/Skeleton'
+import type { HotSlide } from '@/types/api'
+import { themeStyles } from '@/lib/theme'
 
 const SLIDE_MS = 6000
-const HEX = /^#[0-9a-f]{6}$/i
-const safe = (value: string, fallback: string) => (HEX.test(value) ? value : fallback)
 
-/** Theme values come from the backend, so only valid hex colours are used. */
-function themeStyles(t: HotTheme) {
-  const stops = t.gradient.filter((c) => HEX.test(c))
-  return {
-    background: `linear-gradient(120deg, ${(stops.length >= 2 ? stops : ['#0b0b10', '#2a2a36']).join(', ')})`,
-    text: safe(t.text_color, '#ffffff'),
-    accent: safe(t.accent, '#ffffff'),
-    buttonText: safe(t.button_text, '#0b0b10'),
-  }
-}
 
 const variants = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 48 }),
@@ -70,7 +59,7 @@ export function HotNow({ slides }: { slides: HotSlide[] }) {
         Hot right now
       </h2>
 
-      <div className="relative mt-6 h-[38rem] overflow-hidden rounded-xl sm:h-[34rem] lg:h-[32.5rem]">
+      <div className="relative mt-6 h-152 overflow-hidden rounded-xl sm:h-136 lg:h-130">
         <AnimatePresence initial={false} custom={state.dir}>
           <SlideView
             key={slide.id}
@@ -253,7 +242,7 @@ export function HotNowSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading hot products">
       <Skeleton className="h-9 w-56" />
-      <Skeleton className="mt-6 h-[38rem] rounded-xl sm:h-[34rem] lg:h-[32.5rem]" />
+      <Skeleton className="mt-6 h-152 rounded-xl sm:h-136 lg:h-130" />
     </div>
   )
 }
