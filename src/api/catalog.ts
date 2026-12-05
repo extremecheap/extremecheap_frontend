@@ -3,8 +3,11 @@ import type {
   Brand,
   BrandDetail,
   Category,
+  ProductCard,
+  ProductDetail,
   ProductListResponse,
   ProductQuery,
+  ReviewListResponse,
 } from '@/types/api';
 import type { CategorySlug } from '@/lib/routes';
 
@@ -33,3 +36,21 @@ export function getProducts(query: ProductQuery, signal?: AbortSignal) {
   }
   return api<ProductListResponse>('/products', { query: flat, signal });
 }
+
+export const getProduct = (slug: string, signal?: AbortSignal) =>
+  api<ProductDetail>(`/products/${encodeURIComponent(slug)}`, { signal });
+
+export const getRelatedProducts = (slug: string, signal?: AbortSignal) =>
+  api<ProductCard[]>(`/products/${encodeURIComponent(slug)}/related`, {
+    signal,
+  });
+
+export const getReviews = (
+  slug: string,
+  pageSize: number,
+  signal?: AbortSignal
+) =>
+  api<ReviewListResponse>(`/products/${encodeURIComponent(slug)}/reviews`, {
+    query: { page: 1, page_size: pageSize },
+    signal,
+  });

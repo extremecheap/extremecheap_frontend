@@ -113,3 +113,98 @@ export interface FacetOption {
   count: number;
   swatch?: string;
 }
+
+export interface ProductImage extends ImageRef {
+  id: string;
+  colour: string | null; // null = shown for every colour
+  width: number;
+  height: number;
+}
+
+export interface ProductOptionValue {
+  value: string;
+  swatch?: string;
+}
+
+export interface ProductOption {
+  key: string; // 'colour' | 'storage' | 'ram' | 'edition' ...
+  label: string;
+  values: ProductOptionValue[];
+}
+
+export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
+
+export interface ProductVariant {
+  id: string;
+  sku: string;
+  attributes: Record<string, string>;
+  price: Money;
+  compare_at_price: Money | null;
+  stock_status: StockStatus;
+  max_per_order: number;
+}
+
+export interface SpecGroup {
+  group: string;
+  items: { key: string; value: string }[];
+}
+
+export interface DescriptionSection {
+  eyebrow: string;
+  title: string;
+  body: string;
+}
+
+export interface HighlightStat {
+  value: string;
+  label: string;
+  text: string;
+}
+
+export interface RatingSummary {
+  average: number;
+  count: number;
+  breakdown: Record<'1' | '2' | '3' | '4' | '5', number>; // counts per star
+}
+
+export interface ProductDetail {
+  id: string;
+  slug: string;
+  name: string;
+  full_name: string;
+  brand: { slug: string; name: string };
+  category_slug: CategorySlug;
+  short_description: string;
+  description_sections: DescriptionSection[];
+  highlights: HighlightStat[];
+  images: ProductImage[];
+  options: ProductOption[];
+  variants: ProductVariant[];
+  default_variant_id: string;
+  specs: SpecGroup[];
+  in_the_box: string[];
+  rating: RatingSummary;
+  discount: Discount | null;
+  badges: string[];
+  delivery_note: string;
+  warranty: string;
+}
+
+export interface Review {
+  id: string;
+  author: string;
+  location: string;
+  rating: number;
+  title: string;
+  body: string;
+  date: string;
+  verified: boolean;
+}
+
+export interface ReviewListResponse {
+  items: Review[];
+  page: number;
+  page_size: number;
+  total: number;
+  has_more: boolean;
+}

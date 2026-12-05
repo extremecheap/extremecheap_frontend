@@ -1,6 +1,11 @@
 import { http, HttpResponse } from 'msw/http';
 import { isCategorySlug } from '@/lib/routes';
 import {
+  productDetail,
+  relatedProducts,
+  reviewsFor,
+} from './data/productDetail';
+import {
   allBrands,
   brandDetail,
   brandsForCategory,
@@ -70,5 +75,34 @@ export const handlers = [
       });
     }
     return HttpResponse.json(result);
+  }),
+  http.get('*/api/v1/products/:slug/related', async ({ params }) => {
+    const failed = await gate();
+    if (failed) return failed;
+    const items = relatedProducts(String(params.slug));
+    if (!items) return apiError(404, 'NOT_FOUND', 'Product not found.');
+    return HttpResponse.json(items);
+  }),
+
+  http.get('*/api/v1/products/:slug/reviews', async ({ params, request }) => {
+    const failed = await gate();
+    if (failed) return failed;
+    const sp = new URL(request.url).searchParams;
+    const page = Math.max(1, Number(sp.get('page')) || 1);
+    const pageSize = Math.min(
+      24,
+      Math.max(1, Number(sp.get('page_size')) || 4)
+    );
+    const result = reviewsFor(String(params.slug), page, pageSize);
+    if (!result) return apiError(404, 'NOT_FOUND', 'Product not found.');
+    return HttpResponse.json(result);
+  }),
+
+  http.get('*/api/v1/products/:slug', async ({ params }) => {
+    const failed = await gate();
+    if (failed) return failed;
+    const product = productDetail(String(params.slug));
+    if (!product) return apiError(404, 'NOT_FOUND', 'Product not found.');
+    return HttpResponse.json(product);
   }),
 ];

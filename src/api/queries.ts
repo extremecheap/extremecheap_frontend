@@ -8,7 +8,10 @@ import {
   getBrands,
   getCategories,
   getCategoryBrands,
+  getProduct,
   getProducts,
+  getRelatedProducts,
+  getReviews,
 } from './catalog';
 import type { CategorySlug } from '@/lib/routes';
 import type { ProductQuery } from '@/types/api';
@@ -59,6 +62,28 @@ export const catalogQueries = {
       initialPageParam: 1,
       getNextPageParam: (last) =>
         last.page < last.total_pages ? last.page + 1 : undefined,
+      placeholderData: keepPreviousData,
+      staleTime: 60_000,
+    }),
+
+  product: (slug: string) =>
+    queryOptions({
+      queryKey: ['products', 'detail', slug],
+      queryFn: ({ signal }) => getProduct(slug, signal),
+      staleTime: 60_000,
+    }),
+
+  related: (slug: string) =>
+    queryOptions({
+      queryKey: ['products', 'detail', slug, 'related'],
+      queryFn: ({ signal }) => getRelatedProducts(slug, signal),
+      staleTime: 5 * 60_000,
+    }),
+
+  reviews: (slug: string, pageSize: number) =>
+    queryOptions({
+      queryKey: ['products', 'detail', slug, 'reviews', pageSize],
+      queryFn: ({ signal }) => getReviews(slug, pageSize, signal),
       placeholderData: keepPreviousData,
       staleTime: 60_000,
     }),
