@@ -1,6 +1,6 @@
-import { useState, type FormEvent, type SyntheticEvent } from 'react'
+import { useState, type SyntheticEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
-import { Heart, Moon, Package, Search, ShoppingBag, Sun, Zap } from 'lucide-react'
+import { Heart, Moon, Package, Search, ShoppingBag, Sun } from 'lucide-react'
 import { IconButton } from '@/components/ui/IconButton'
 import { useTheme } from '@/hooks/useTheme'
 import { iconButtonClass } from '@/lib/styles'
