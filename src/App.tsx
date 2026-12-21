@@ -20,8 +20,6 @@
       <Route path="/" element={<RootLayout />}>
         <Route index lazy={() => import('@/pages/HomePage')} />
         <Route path="product/:slug" lazy={() => import('@/pages/ProductPage')} />
-
-        <Route path="deals" element={<ComingSoonPage title="Deals" />} />
         <Route path="brands" element={<ComingSoonPage title="Brands" />} />
         <Route path="search" element={<ComingSoonPage title="Search" />} />
         <Route path="cart" element={<ComingSoonPage title="Cart" />} />

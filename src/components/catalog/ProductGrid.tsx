@@ -13,11 +13,11 @@ type Cols = keyof typeof COLS
 interface GridProps {
   products: ProductCardData[]
   cols?: 'four' | 'three'
-  /** "row" shows one wide card per line (list view). */
+  delivery?: boolean
   layout?: 'grid' | 'row'
 }
 
-export function ProductGrid({ products, cols = 'four', layout = 'grid' }: GridProps) {
+export function ProductGrid({ products, cols = 'four', layout = 'grid', delivery = false }: GridProps) {
   const columns = layout === 'row' ? COLS.one : COLS[cols]
 
   return (
@@ -30,7 +30,7 @@ export function ProductGrid({ products, cols = 'four', layout = 'grid' }: GridPr
           // Only the first screenful staggers; items added by "Load more" appear almost together.
           transition={{ duration: 0.24, delay: Math.min((i % 12) * 0.04, 0.4), ease: [0.2, 0, 0, 1] }}
         >
-          <ProductCard product={product} layout={layout} />
+          <ProductCard product={product} layout={layout} delivery={delivery}/>
         </motion.li>
       ))}
     </ul>

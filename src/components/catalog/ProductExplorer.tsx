@@ -49,7 +49,7 @@ export function ProductExplorer({
       <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside
           aria-label="Filters"
-          className="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto"
+                    className="scrollbar-styled hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto"
         >
           {first ? (
             <FilterSidebar facets={facets} priceRange={priceRange} filters={filters} hideBrand={hideBrand} />

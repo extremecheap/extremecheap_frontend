@@ -12,6 +12,7 @@ export interface Category {
   image: string | null;
   brand_count: number;
   product_count: number;
+  subcategories: Subcategory[];
 }
 
 export interface Brand {
@@ -95,6 +96,7 @@ export interface ProductQuery {
   sort?: ProductSort;
   page?: number;
   page_size?: number;
+  subcategory?: string;
 }
 
 export interface ProductListResponse {
@@ -207,4 +209,97 @@ export interface ReviewListResponse {
   page_size: number;
   total: number;
   has_more: boolean;
+}
+
+export interface HotTheme {
+  gradient: string[]; // 2 or 3 hex colours, for example ['#2a0a4f', '#ff8a3d']
+  accent: string; // hex, used for the button and glow
+  text_color: string; // hex
+  button_text: string; // hex
+}
+
+export interface HotSlide {
+  id: string;
+  title: string;
+  tagline: string;
+  badge: string;
+  image: ImageRef;
+  product: ProductCard | null; // null for launch or editorial slides
+  highlights: string[];
+  cta: { label: string; to: string };
+  theme: HotTheme;
+}
+
+export interface HomeResponse {
+  hot_now: HotSlide[];
+  featured: ProductCard[];
+  trending_searches: string[];
+  promo_banners: Banner[];
+  brand_banners: Banner[];
+  delivery: DeliveryInfo;
+  crypto_info: CryptoInfo;
+  bento: BentoTile[];
+  why_cheap: WhyCheap;
+  reviews: HomeReview[];
+}
+
+export interface Subcategory {
+  slug: string;
+  label: string;
+  product_count: number;
+}
+
+export interface Banner {
+  id: string;
+  eyebrow: string | null;
+  title: string;
+  body: string;
+  cta: { label: string; to: string };
+  theme: HotTheme;
+  image: ImageRef | null;
+  icon: 'truck' | null;
+  product: ProductCard | null; // set on price comparison banners
+  from_price: Money | null; // set on brand banners ("From $329")
+}
+
+export interface DeliveryInfo {
+  headline: string;
+  subtext: string;
+}
+
+export interface CryptoInfo {
+  headline: string;
+  subtext: string;
+  points: { title: string; text: string }[];
+  steps: { title: string; text: string }[];
+  accepted_assets: string[];
+}
+
+export interface BentoTile {
+  id: string;
+  title: string;
+  subtitle: string;
+  to: string;
+  size: 'lg' | 'wide' | 'sm';
+  theme: HotTheme;
+  image: ImageRef;
+}
+
+export interface WhyCheap {
+  headline: string;
+  subtext: string;
+  typical: { label: string; steps: string[] };
+  ours: { label: string; steps: string[] };
+  benefits: { title: string; text: string }[];
+}
+
+export interface HomeReview {
+  id: string;
+  author: string;
+  location: string;
+  rating: number;
+  title: string;
+  body: string;
+  product_name: string;
+  verified: boolean;
 }
